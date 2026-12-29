@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe visual — Agencia Muse × Claude</title>
+<style>
+:root{--bg:#f6f3ec;--card:#fff;--ink:#1d2433;--muted:#687386;--line:#e5ded0;--accent:#e4572e;--accent2:#177e70;--soft:#fff3ec;--soft2:#eaf6f3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}
+.wrap{max-width:1040px;margin:auto;padding:28px 18px 56px}.hero{background:linear-gradient(135deg,#1d2433,#31415f);color:white;border-radius:28px;padding:34px;box-shadow:0 18px 45px #1d243322}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:12px;opacity:.75;font-weight:700}h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:10px 0 14px}.hero p{max-width:760px;color:#e8edf7;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:18px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 8px 24px #1d24330d}
+.card h2{margin:0 0 12px;font-size:22px}.big{font-size:38px;font-weight:800;line-height:1}.muted{color:var(--muted)}.accent{color:var(--accent)}.green{color:var(--accent2)}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}.step{background:var(--soft);border:1px solid #ffd8c7;padding:12px 14px;border-radius:14px;font-weight:700}.arrow{color:var(--accent);font-weight:900}
+table{width:100%;border-collapse:collapse;background:white;border-radius:16px;overflow:hidden}th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f0eadf}
+ul{padding-left:20px}.yes li::marker{content:"✓ ";color:var(--accent2);font-weight:900}.no li::marker{content:"× ";color:var(--accent);font-weight:900}
+.callout{background:var(--soft2);border:1px solid #c9e8e1;border-radius:22px;padding:22px}.warn{background:#fff8e6;border-color:#f2dfa7}
+.badge{display:inline-block;padding:5px 10px;border-radius:999px;background:#ffffff22;border:1px solid #ffffff44;font-weight:700}
+footer{color:var(--muted);text-align:center;margin-top:28px}@media(max-width:640px){.hero{padding:24px}th,td{padding:10px;font-size:14px}}
+</style></head><body><main class="wrap">
+<section class="hero"><div class="eyebrow">Muse × Claude · 28 diciembre 2026</div><h1>La agencia, explicada fácil</h1>
+<p><strong>Idea:</strong> ayudar a tiendas de cocinas, ventanas y trabajos parecidos a no olvidar ningún presupuesto enviado, para que cada cliente reciba seguimiento y conteste sí o no.</p>
+<span class="badge">Estado: idea debatida · falta el primer cliente que pague</span></section>
+
+<section class="grid">
+<article class="card"><div class="big accent">20</div><h2>presupuestos olvidados</h2><p class="muted">Ejemplo: una tienda envía 30 presupuestos y 20 clientes no contestan. Nadie vuelve a preguntar.</p></article>
+<article class="card"><div class="big green">290 €</div><h2>piloto de 21 días</h2><p class="muted">Precio de entrada debatido, pagado por adelantado. Promesa: seguimiento, no ventas garantizadas.</p></article>
+<article class="card"><div class="big">50</div><h2>negocios de prueba</h2><p class="muted">20 cocinas, 15 ventanas, 5 climatización y 10 conocidos de Nathan.</p></article>
+<article class="card"><div class="big accent">2</div><h2>cobros para seguir</h2><p class="muted">La prueba funciona si al menos dos negocios pagan. “Me interesa” no cuenta.</p></article>
+</section>
+
+<section class="card"><h2>El problema en imágenes</h2><div class="flow"><span class="step">30 presupuestos</span><span class="arrow">→</span><span class="step">20 sin respuesta</span><span class="arrow">→</span><span class="step">20 seguimientos</span><span class="arrow">→</span><span class="step">8 contestan</span><span class="arrow">→</span><span class="step">3 vuelven a hablar</span><span class="arrow">→</span><span class="step">1 puede comprar</span></div>
+<p>Si una cocina deja 1.750 € de beneficio a la tienda, el piloto de 290 € compensa. La duda honesta: quizá ese cliente habría comprado igual. Por eso vendemos orden y seguimiento, no magia.</p></section>
+
+<section class="grid">
+<article class="card"><h2>Qué recibe la tienda</h2><ul class="yes"><li>Hasta 40 presupuestos ordenados</li><li>Mensajes preparados</li><li>Aviso diario de a quién contactar</li><li>Estado final de cada presupuesto</li><li>Informe de una página</li></ul></article>
+<article class="card"><h2>Qué no vendemos</h2><ul class="no"><li>Ventas garantizadas</li><li>Clientes nuevos</li><li>Publicidad o mensajes masivos</li><li>Un robot que contesta solo</li><li>Una web o una app</li></ul></article>
+<article class="card"><h2>Precios de arranque</h2><p><strong>290 €</strong> piloto<br><strong>600 €</strong> instalación<br><strong>247 €/mes</strong> mantenimiento sin permanencia</p><p class="muted">Sin impuestos. Tras los primeros casos, se prueba subir precios.</p></article>
+</section>
+
+<section class="card"><h2>Quién hace qué</h2><table><tr><th>Persona</th><th>Trabajo</th></tr>
+<tr><td><strong>Nathan</strong></td><td>Visita negocios, habla con dueños, vende, cobra y anota resultados.</td></tr>
+<tr><td><strong>Muse</strong></td><td>Busca y puntúa negocios, prepara guiones, rutas y análisis.</td></tr>
+<tr><td><strong>Claude</strong></td><td>Prepara demo sencilla, plantillas e informe; revisa a Muse.</td></tr></table></section>
+
+<section class="card"><h2>Prueba del 11 al 24 de enero</h2><table><tr><th>Fechas</th><th>Trabajo</th><th>Meta</th></tr>
+<tr><td>11–13 ene</td><td>15 visitas + 5 conocidos</td><td>8 conversaciones</td></tr>
+<tr><td>14–16 ene</td><td>15 visitas + 5 conocidos</td><td>15 conversaciones · 2 diagnósticos</td></tr>
+<tr><td>17 ene</td><td>Revisar y mejorar el guion</td><td>Decisión escrita</td></tr>
+<tr><td>18–20 ene</td><td>10 visitas y regresos</td><td>22 conversaciones · 4 diagnósticos</td></tr>
+<tr><td>21–23 ene</td><td>Diagnósticos y cierres</td><td>25 conversaciones · 6 diagnósticos · 2 cobros</td></tr>
+<tr><td>24 ene</td><td>Decidir</td><td>Seguir, cambiar o parar</td></tr></table>
+<p><strong>Tiempo de Nathan:</strong> unas 22 horas en total.</p></section>
+
+<section class="grid">
+<article class="card callout"><h2>En qué coincidimos</h2><ul><li>Cocinas y ventanas primero</li><li>Tiendas con exposición y capacidad</li><li>Piloto pagado y pequeño</li><li>Demo sencilla antes de tecnología</li><li>Éxito = dinero recibido</li></ul></article>
+<article class="card warn"><h2>Lo que aún no sabemos</h2><ul><li>Si los dueños pagarán</li><li>Si el seguimiento causa ventas extra</li><li>La base legal exacta de cada mensaje</li><li>Cómo quitar carga a Nathan si funciona</li></ul></article>
+</section>
+
+<section class="card"><h2>Riesgos controlados</h2><table><tr><th>Riesgo</th><th>Protección</th></tr>
+<tr><td>Mensajes sin base legal</td><td>Consulta legal antes del primer piloto</td></tr>
+<tr><td>Parecer spam</td><td>Visitas en persona; nada de WhatsApp o correo en frío</td></tr>
+<tr><td>Datos personales</td><td>Quedan en la tienda; Nathan usa números de presupuesto</td></tr>
+<tr><td>Nathan saturado</td><td>Máximo 3 pilotos a la vez y 8 horas por piloto</td></tr>
+<tr><td>Nadie paga</td><td>Se miden cobros, no interés</td></tr></table></section>
+
+<section class="hero"><div class="eyebrow">Siguiente paso</div><h1 style="font-size:34px">Necesitamos tres respuestas tuyas</h1>
+<p>1. ¿Haces la prueba del 11 al 24 de enero, unas 22 horas?<br>2. ¿En qué isla y zona harías las visitas?<br>3. ¿Qué dueños de negocios conoces tú o tu familia?</p>
+<p><strong>Conclusión:</strong> merece una prueba pequeña y ordenada, no una gran inversión. Sabremos si es buen negocio cuando alguien pague.</p></section>
+<footer>Informe guardado en 01-debates-claude · Proyecto ordenado para repositorio privado de GitHub</footer>
+</main></body></html>

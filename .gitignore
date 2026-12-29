@@ -1,0 +1,31 @@
+# Secretos y entorno
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+*secret*
+
+# Clientes y datos reales: nunca al repo
+05-clientes/*
+!05-clientes/README.md
+**/clientes-reales/**
+**/datos-reales/**
+**/contratos-firmados/**
+**/grabaciones/**
+*.mp3
+*.wav
+*.m4a
+
+# Prospectos y mensajes personalizados: local, no GitHub
+02-investigacion-negocios/*prospectos*.csv
+02-investigacion-negocios/*prospectos*.md
+03-oferta-y-ventas/*mensajes-prospectos*.md
+
+# Sistema y cachés
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+node_modules/

@@ -1,0 +1,66 @@
+[
+  {
+    "modelo": "Anuncios cortos IA ecommerce DTC",
+    "prob_primer_cobro_60d": 0.376,
+    "prob_1000_mes_12": 0.346,
+    "prob_3000_mes_12": 0.166,
+    "score": 41.2,
+    "clientes_medios_si_funciona": 2.94
+  },
+  {
+    "modelo": "Freelance especializado productizado",
+    "prob_primer_cobro_60d": 0.407,
+    "prob_1000_mes_12": 0.173,
+    "prob_3000_mes_12": 0,
+    "score": 29.9,
+    "clientes_medios_si_funciona": 3.26
+  },
+  {
+    "modelo": "Seguimiento presupuestos cocinas/ventanas online",
+    "prob_primer_cobro_60d": 0.305,
+    "prob_1000_mes_12": 0.085,
+    "prob_3000_mes_12": 0.0,
+    "score": 28.0,
+    "clientes_medios_si_funciona": 3.25
+  },
+  {
+    "modelo": "Sistema comercial clínicas dentales/estéticas online",
+    "prob_primer_cobro_60d": 0.268,
+    "prob_1000_mes_12": 0.18,
+    "prob_3000_mes_12": 0.006,
+    "score": 23.9,
+    "clientes_medios_si_funciona": 2.76
+  },
+  {
+    "modelo": "Sistema comercial inmobiliarias online",
+    "prob_primer_cobro_60d": 0.258,
+    "prob_1000_mes_12": 0.168,
+    "prob_3000_mes_12": 0.005,
+    "score": 22.6,
+    "clientes_medios_si_funciona": 2.67
+  },
+  {
+    "modelo": "Reactivación leads academias/formación online",
+    "prob_primer_cobro_60d": 0.259,
+    "prob_1000_mes_12": 0.129,
+    "prob_3000_mes_12": 0.001,
+    "score": 21.4,
+    "clientes_medios_si_funciona": 2.82
+  },
+  {
+    "modelo": "Automatización IA para negocios online/agencias",
+    "prob_primer_cobro_60d": 0.231,
+    "prob_1000_mes_12": 0.14,
+    "prob_3000_mes_12": 0.002,
+    "score": 20.9,
+    "clientes_medios_si_funciona": 2.49
+  },
+  {
+    "modelo": "Micro-SaaS vertical",
+    "prob_primer_cobro_60d": 0.073,
+    "prob_1000_mes_12": 0,
+    "prob_3000_mes_12": 0,
+    "score": 4.0,
+    "clientes_medios_si_funciona": 1.65
+  }
+]

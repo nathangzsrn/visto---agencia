@@ -1,0 +1,6 @@
+id,empresa,municipio,zona,provincia,web,fuente_url,fecha_consulta,encaje_residencial,independiente,exposicion,telefono_empresa_publicado,anuncios_activos,sin_plazo_respuesta,adherida_renove,capacidad_60_dias,resenas_12m,quejas_respuesta_12m,quejas_retraso_12m,software_seguimiento_visible,franquicia_central,no_admite_trabajos,inactiva,oposicion_registrada,senal_publica_1,url_senal_1,fecha_senal_1,presupuestos_abiertos,notas_sin_datos_personales
+F-01,Ficticia Alta,Alcobendas,norte,Madrid,,,2026-12-28,si,si,si,si,si,si,si,si,14,2,0,no,no,no,no,no,,,,nv,
+F-02,Ficticia Media,Las Rozas,noroeste,Madrid,,,2026-12-28,si,si,si,si,no,nv,si,nv,6,0,0,no,no,no,no,no,,,,nv,
+F-03,Ficticia Saturada,Madrid,capital,Madrid,,,2026-12-28,si,si,si,si,si,si,si,no,20,1,3,no,no,si,no,no,,,,nv,
+F-04,Ficticia Sin datos,Getafe,sur,Madrid,,,2026-12-28,si,nv,nv,si,nv,nv,si,nv,nv,nv,nv,nv,no,no,no,no,,,,nv,
+F-05,Ficticia Baja,Madrid,capital,Madrid,,,2026-12-28,no,si,no,si,no,no,no,si,3,0,0,no,no,no,no,no,,,,nv,

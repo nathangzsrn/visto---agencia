@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VISTO: ningún presupuesto de ventanas sin próximo paso</title>
+<meta name="description" content="Ponemos al día los presupuestos abiertos de empresas de ventanas y cerramientos. Cada uno acaba con un sí, un no o una fecha.">
+<!-- BORRADOR: quitar esta línea solo cuando los textos legales y el nombre estén aprobados -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#4C9FE3">
+<link rel="icon" href="data:image/svg+xml;base64,{{FAVICON}}">
+<script>(function(){var t;try{t=localStorage.getItem('visto-tema')}catch(e){}if(t!=='dia'&&t!=='noche')t=matchMedia('(prefers-color-scheme:dark)').matches?'noche':'dia';document.documentElement.dataset.tema=t})()</script>
+<style>{{CSS}}</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<div class="barra"><div class="ancho">
+  <a class="logo" href="#inicio" aria-label="VISTO, inicio"><span class="dia">{{LOGO_DIA}}</span><span class="noche">{{LOGO_NOCHE}}</span></a>
+  <nav aria-label="Principal"><a href="#problema">El problema</a><a href="#tablero">El tablero</a><a href="#precio">Precio</a><a href="#preguntas">Preguntas</a></nav>
+  <button class="tema" id="tema" type="button" role="switch" aria-checked="false" aria-label="Modo noche"><i></i></button>
+  <a class="btn" href="#cuenta">Hacer la cuenta</a>
+</div></div>
+
+<main id="contenido">
+<section class="portada cielo" id="inicio">
+  <div class="capa dia"></div><div class="capa nox"></div>
+  <div class="sol"></div>
+  <svg class="luna" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="lu" cx=".62" cy=".36" r=".75"><stop offset="0" stop-color="#FFFBEA"/><stop offset=".6" stop-color="#F3E3B6"/><stop offset="1" stop-color="#BFAE84"/></radialGradient><filter id="lt" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="8"/><feColorMatrix values="0 0 0 0 .42  0 0 0 0 .36  0 0 0 0 .25  0 0 0 2.6 -1.15"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs><circle cx="60" cy="60" r="56" fill="url(#lu)"/><circle cx="60" cy="60" r="56" filter="url(#lt)" opacity=".5"/><g fill="#A8966B" opacity=".34"><circle cx="42" cy="44" r="12"/><circle cx="74" cy="34" r="7"/><circle cx="80" cy="70" r="14"/><circle cx="48" cy="82" r="8"/><circle cx="28" cy="66" r="5"/></g></svg>
+  <div class="nube deriva" style="background-image:var(--n1);width:54vw;aspect-ratio:2.07;left:-13vw;top:25%"></div>
+  <div class="nube deriva b" style="background-image:var(--n2);width:34vw;aspect-ratio:2.02;right:1vw;top:19%"></div>
+  <div class="nube deriva" style="background-image:var(--n3);width:46vw;aspect-ratio:2.87;right:-6vw;top:49%"></div>
+  <div class="nube deriva b" style="background-image:var(--n4);width:17vw;aspect-ratio:1.84;left:27vw;top:58%"></div>
+  <svg class="sierra" viewBox="0 0 1600 260" preserveAspectRatio="none" aria-hidden="true">
+    <path class="m1" d="M0 140 90 108 170 122 280 62 360 92 430 44 520 88 610 70 700 112 820 66 900 98 1010 38 1110 86 1210 60 1320 104 1440 74 1600 124V260H0Z"/>
+    <path class="nieve" d="M280 62 318 77 300 84 284 78 262 86 250 79ZM430 44 474 67 452 72 436 64 414 78 396 68ZM1010 38 1060 62 1036 70 1012 58 990 72 968 62ZM820 66 856 81 834 86 818 79 796 87 784 80Z"/>
+    <path class="m2" d="M0 176 120 146 260 168 420 122 560 158 720 132 880 164 1040 118 1200 156 1380 128 1600 168V260H0Z"/>
+    <path class="m3" d="M0 214C120 188 220 206 340 194S580 176 720 196 960 208 1100 188 1400 182 1600 204V260H0Z"/>
+    <g class="luces"><path d="M250 222h3v3h-3zM300 214h3v3h-3zM322 226h3v3h-3zM420 218h3v3h-3zM505 224h3v3h-3zM640 212h3v3h-3zM690 226h3v3h-3zM905 220h3v3h-3zM960 228h3v3h-3zM1080 212h3v3h-3zM1130 224h3v3h-3zM1240 210h3v3h-3zM1290 222h3v3h-3zM1395 214h3v3h-3zM1440 228h3v3h-3z"/></g>
+  </svg>
+  <div class="vano" aria-hidden="true"><div class="ala i"></div><div class="ala d"></div></div>
+  <div class="marco" aria-hidden="true"></div>
+  <div class="mensaje">
+    <h1>Ningún presupuesto sin próximo paso.</h1>
+    <p>Un sí, un no o una fecha. Ponemos al día los presupuestos abiertos de tu empresa de ventanas para que ninguno se quede esperando.</p>
+    <div class="acciones"><a class="btn" href="#cuenta">Hacer la cuenta</a><a class="btn claro" href="#tablero">Probar el tablero</a></div>
+  </div>
+  <div class="repisa" aria-hidden="true"></div>
+  <div class="objetos">
+    <svg class="metro" viewBox="0 0 190 96" aria-hidden="true"><path d="M92 78h92v9H92z" fill="#FFD65C"/><path d="M100 78v5m8-5v3m8-3v5m8-5v3m8-3v5m8-5v3m8-3v5m8-5v3m8-3v5m8-5v3" stroke="#5B4300" stroke-width="1.4"/><path d="M182 74h5v18h-5z" fill="#8FA2B4"/><rect x="4" y="6" width="96" height="84" rx="22" fill="#0B62B8"/><rect x="4" y="6" width="96" height="38" rx="22" fill="#fff" opacity=".14"/><circle cx="50" cy="49" r="27" fill="#F4F8FC"/><circle cx="50" cy="49" r="27" fill="none" stroke="#A9BACA"/><path d="M39 49l8 8 15-18" fill="none" stroke="#0B62B8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="papel" id="papel" aria-live="polite"></div>
+    <svg class="planta" viewBox="0 0 160 210" aria-hidden="true"><g fill="#2F8A5B"><path d="M80 140C60 100 30 92 8 98c10 24 38 42 72 46Z"/><path d="M82 140c4-46 32-66 62-66-2 32-26 58-60 70Z" fill="#3FA06C"/><path d="M78 142C52 78 58 34 84 6c22 34 20 88-2 136Z" fill="#256F4A"/><path d="M80 142c-34-10-54-40-52-76 30 8 50 38 56 76Z" fill="#4DB27D"/><path d="M82 142c12-34 36-46 68-40-10 24-36 40-66 44Z" fill="#2A7C52"/></g><path d="M81 138C80 90 82 50 84 18M80 140C62 116 44 84 32 72M83 140c14-26 36-48 54-60" stroke="#CFEBDB" stroke-width="1.4" fill="none" opacity=".7"/><path d="M42 140h78l-9 62a8 8 0 0 1-8 7H59a8 8 0 0 1-8-7Z" fill="#F7FAFD"/><path d="M92 140h28l-9 62a8 8 0 0 1-8 7H86Z" fill="#CBD9E6"/><rect x="38" y="134" width="86" height="15" rx="4" fill="#fff"/><path d="M92 134h28a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H92Z" fill="#DCE6EF"/></svg>
+  </div>
+</section>
+
+<section class="seccion" id="problema"><div class="ancho problema">
+  <div>
+    <h2><span>Medido el lunes.</span> <span>Enviado el miércoles.</span> <span>¿Y ahora?</span></h2>
+    <p class="entrada">El cliente compara. Tú estás en obra. Pasan once días y nadie sabe a quién le toca llamar.</p>
+    <p class="entrada">Imagina que cada ventana de este edificio es un presupuesto enviado. Las persianas bajadas son los que nadie ha vuelto a mirar.</p>
+    <div class="cuenta-atras" aria-live="polite"><b id="bajas">10</b><span id="bajas-t">de 25 siguen sin próximo paso</span></div>
+    <button class="btn" id="subir" type="button">Subir las persianas</button>
+  </div>
+  <div class="cielo escena">
+    <div class="nube" style="background-image:var(--n2);width:62%;aspect-ratio:2.02;left:-14%;top:4%"></div><div class="nube" style="background-image:var(--n3);width:66%;aspect-ratio:2.87;right:-20%;top:24%"></div>
+    <div class="edificio"><div class="pisos" id="pisos"></div><div class="portal"><i></i></div></div>
+  </div>
+</div></section>
+
+<section class="cielo tablero-fondo" id="tablero">
+  <div class="nube" style="background-image:var(--n1);width:min(900px,80vw);aspect-ratio:2.07;right:-24%;top:-2%"></div><div class="nube" style="background-image:var(--n3);width:min(800px,80vw);aspect-ratio:2.87;left:-16%;bottom:-3%"></div>
+  <div class="ancho">
+    <h2>Pruébalo. Mueve un presupuesto.</h2>
+    <p class="entrada">Da un responsable y una fecha a cada uno, o ciérralo. Cuando quieras, pasa un día y mira qué avisos aparecen.</p>
+    <div class="panel">
+      <p class="ficticio">Empresa, trabajos, nombres e importes ficticios. Nada de lo que hagas aquí se guarda ni se envía.</p>
+      <div class="cab" id="cab"></div>
+      <div class="cols" id="cols" tabindex="0" role="group" aria-label="Columnas del tablero"></div>
+    </div>
+    <p class="oculto" aria-live="polite" id="voz"></p>
+  </div>
+</section>
+
+<section class="seccion"><div class="ancho">
+  <h2>Una semana de trabajo. Diez minutos al día de tu parte.</h2>
+  <div class="semana">
+    <div class="dia-s"><div class="cielo"><div class="nube" style="background-image:var(--n4);width:80%;aspect-ratio:2;left:-20%;top:8%"></div>
+      <svg viewBox="0 0 260 250" aria-hidden="true"><path d="M30 26h200v230H30z" fill="#fff"/><path d="M30 26h200v34H30z" fill="#0B62B8"/><g fill="#fff"><rect x="44" y="39" width="44" height="8" rx="4"/><rect x="112" y="39" width="40" height="8" rx="4"/><rect x="176" y="39" width="38" height="8" rx="4"/></g><g fill="#0D2B4B" opacity=".78"><rect x="44" y="76" width="40" height="8" rx="4"/><rect x="44" y="106" width="40" height="8" rx="4"/><rect x="44" y="136" width="40" height="8" rx="4"/><rect x="44" y="166" width="40" height="8" rx="4"/><rect x="44" y="196" width="40" height="8" rx="4"/><rect x="44" y="226" width="40" height="8" rx="4"/></g><g fill="#9DB9D3"><rect x="112" y="76" width="48" height="8" rx="4"/><rect x="112" y="106" width="36" height="8" rx="4"/><rect x="112" y="136" width="52" height="8" rx="4"/><rect x="112" y="166" width="40" height="8" rx="4"/><rect x="112" y="196" width="46" height="8" rx="4"/><rect x="112" y="226" width="34" height="8" rx="4"/></g><g fill="#FFE3A1"><rect x="176" y="72" width="38" height="16" rx="8"/><rect x="176" y="132" width="38" height="16" rx="8"/><rect x="176" y="192" width="38" height="16" rx="8"/></g><path d="M30 94h200M30 124h200M30 154h200M30 184h200M30 214h200" stroke="#DCE7F1"/></svg></div>
+      <h3>Lunes: nos das la lista</h3><p>Número, fecha, importe y estado de hasta 40 presupuestos. Sin nombres ni teléfonos de tus clientes.</p></div>
+    <div class="dia-s"><div class="cielo"><div class="nube" style="background-image:var(--n3);width:90%;aspect-ratio:2.87;right:-26%;top:6%"></div>
+      <svg viewBox="0 0 300 250" aria-hidden="true"><rect x="8" y="30" width="284" height="240" rx="14" fill="#F3F8FD"/><path d="M103 30v220M198 30v220" stroke="#CFDFEE"/><g fill="#0D2B4B"><rect x="22" y="46" width="44" height="8" rx="4"/><rect x="117" y="46" width="52" height="8" rx="4"/><rect x="212" y="46" width="40" height="8" rx="4"/></g><g fill="#fff" stroke="#CFDFEE"><rect x="18" y="68" width="74" height="54" rx="8" stroke="#FFC23C" stroke-width="3"/><rect x="113" y="68" width="74" height="54" rx="8"/><rect x="113" y="130" width="74" height="54" rx="8"/><rect x="208" y="68" width="74" height="54" rx="8"/><rect x="208" y="130" width="74" height="54" rx="8"/><rect x="113" y="192" width="74" height="54" rx="8"/></g><g fill="#9DB9D3"><rect x="28" y="80" width="40" height="7" rx="3.5"/><rect x="123" y="80" width="40" height="7" rx="3.5"/><rect x="123" y="142" width="34" height="7" rx="3.5"/><rect x="123" y="204" width="42" height="7" rx="3.5"/><rect x="218" y="80" width="38" height="7" rx="3.5"/><rect x="218" y="142" width="42" height="7" rx="3.5"/></g><g fill="#5DB1EE"><circle cx="129" cy="107" r="7"/><circle cx="129" cy="169" r="7"/><circle cx="129" cy="231" r="7"/></g><path d="M222 104l6 6 12-14M222 166l6 6 12-14" fill="none" stroke="#1E8A57" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Miércoles: todos tienen dueño</h3><p>Cada presupuesto queda con estado, responsable y próxima fecha. Tú decides los dudosos.</p></div>
+    <div class="dia-s"><div class="cielo"><div class="nube" style="background-image:var(--n2);width:74%;aspect-ratio:2.02;left:-12%;top:4%"></div>
+      <svg viewBox="0 0 260 250" aria-hidden="true"><g transform="rotate(-4 130 150)"><path d="M44 24h176v240H44z" fill="#fff"/><rect x="62" y="44" width="92" height="12" rx="6" fill="#0D2B4B"/><g transform="translate(62 72)"><rect width="140" height="26" rx="6" fill="#DDF3E6"/><rect width="34" height="26" rx="6" fill="#1E8A57"/><rect y="34" width="140" height="26" rx="6" fill="#E4F0FA"/><rect y="34" width="84" height="26" rx="6" fill="#0B62B8"/><rect y="68" width="140" height="26" rx="6" fill="#FBE6E0"/><rect y="68" width="50" height="26" rx="6" fill="#B2432B"/></g><g fill="#9DB9D3"><rect x="62" y="188" width="140" height="8" rx="4"/><rect x="62" y="206" width="112" height="8" rx="4"/><rect x="62" y="224" width="128" height="8" rx="4"/></g></g></svg></div>
+      <h3>Viernes: una sola página</h3><p>Qué se ha decidido, qué sigue parado y cuáles son las tres llamadas que más urgen.</p></div>
+  </div>
+</div></section>
+
+<section class="seccion" style="padding-top:0" id="renove"><div class="ancho"><div class="renove">
+  <div class="txt">
+    <h2>Con plazos de ayuda, esperar cuesta más.</h2>
+    <p class="entrada">El Plan Renove Ventanas de la Comunidad de Madrid prevé recibir solicitudes entre estas dos fechas, o hasta que se acaben los fondos.</p>
+    <div class="plazo" role="img" aria-label="Plazo previsto: del 13 de enero al 31 de agosto de 2027"><div class="via"><i></i></div><div class="ext"><span>13 ene</span><span>31 ago 2027</span></div></div>
+    <p>Si uno de tus clientes quiere pedirla, su presupuesto necesita una respuesta a tiempo. Nosotros ordenamos ese seguimiento. La solicitud sigue la vía que marcan las bases del plan.</p>
+    <p class="nota" style="margin-top:26px">VISTO es un servicio privado. No forma parte del plan ni está avalado por la Comunidad de Madrid o FENERCOM. No tramitamos, firmamos ni prometemos ayudas. Consulta siempre las bases y los fondos disponibles en la web oficial.</p>
+  </div>
+  <div class="cielo"><div class="nube" style="background-image:var(--n1);width:120%;aspect-ratio:2.07;left:-34%;top:12%"></div>
+    <svg viewBox="0 0 460 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="rayo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE48F" stop-opacity="0"/><stop offset="1" stop-color="#FFE48F" stop-opacity=".85"/></linearGradient><linearGradient id="vid" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9FAF6" stop-opacity=".9"/><stop offset=".5" stop-color="#9ED8D2" stop-opacity=".75"/><stop offset="1" stop-color="#D6F3EE" stop-opacity=".9"/></linearGradient></defs>
+    <path d="M-40 60 196 250v60L-40 130Z" fill="url(#rayo)"/><path d="M-40 230 196 380v50L-40 300Z" fill="url(#rayo)" opacity=".7"/>
+    <rect x="196" y="-10" width="26" height="420" fill="url(#vid)" stroke="#6FB7B0"/><rect x="276" y="-10" width="26" height="420" fill="url(#vid)" stroke="#6FB7B0"/><rect x="222" y="372" width="54" height="26" fill="#8FA2B4"/><path d="M230 380h38M230 388h38" stroke="#C9D5DF" stroke-width="2"/>
+    <g stroke="#5C7086" stroke-width="3" stroke-linejoin="round"><path d="M150 392h40v24h118v-24h40v84H150Z" fill="#EEF3F8"/><path d="M164 430h52v32h-52zM282 430h52v32h-52z" fill="#C3D1DE"/><path d="M216 430h66v32h-66z" fill="#33485E"/><path d="M120 486h258v90H120Z" fill="#EEF3F8"/><path d="M136 502h76v58h-76zM286 502h76v58h-76z" fill="#C3D1DE"/><path d="M212 502h74v58h-74z" fill="#33485E"/></g><path d="M190 392h10v24h-10zM298 392h10v24h-10z" fill="#22303F"/></svg></div>
+</div></div></section>
+
+<section class="seccion" style="padding-top:0" id="precio"><div class="ancho">
+  <h2>Empieza por 40 presupuestos.</h2>
+  <p class="entrada">Precio cerrado y trabajo cerrado. Lo demás solo tiene sentido si la primera semana te sirve. Precios sin IVA.</p>
+  <div class="ventana-precio">
+    <div class="pano fijo cielo"><div class="nube" style="background-image:var(--n1);width:120%;aspect-ratio:2.07;left:-26%;top:5%"></div>
+      <div class="cristal"><h3>Puesta al día</h3><div class="precio">290 €</div><p>Un pago. Hasta 40 presupuestos en cinco días laborables desde que recibimos la lista.</p>
+      <ul class="lista"><li>Estado, responsable y fecha para cada uno</li><li>Tres textos de seguimiento para que los envíe tu equipo</li><li>Informe final de una página</li></ul></div></div>
+    <div class="pano ancha"><h3>Sistema</h3><div class="precio">900 €</div><p>Un pago. Dejamos el tablero, los avisos y el informe del viernes funcionando. Entre 10 y 15 días laborables.</p><ul class="lista"><li>Hasta tres personas, con 45 minutos de formación</li><li>Aviso cuando algo lleva siete días sin próximo paso</li><li>Copia en papel por si un día falla</li></ul></div>
+    <div class="pano"><h3>Básico</h3><div class="precio">99 € <small>al mes</small></div><p>Comprobamos que el sistema funciona y corregimos nuestros fallos. Hasta una hora al mes.</p></div>
+    <div class="pano"><h3>Control</h3><div class="precio">290 € <small>al mes</small></div><p>Revisamos el informe cada semana. Solo lo ofrecemos si en cuatro semanas te ha sido útil. Sin permanencia.</p></div>
+  </div>
+  <div class="garantia">
+    <div><h3>Si no cumplimos, te devolvemos el dinero</h3><p>Si no entregamos todo lo acordado en plazo por causa nuestra, devolvemos el importe de esa fase. La garantía cubre nuestro trabajo, no tus ventas.</p></div>
+    <div><h3>Lo que no hacemos</h3><ul class="lista no"><li>Llamar o escribir a tus clientes</li><li>Cambiar tu programa de gestión</li><li>Prometer ventas, ayudas o fechas oficiales</li><li>Atender urgencias de noche o en fin de semana</li></ul></div>
+  </div>
+</div></section>
+
+<section class="seccion" style="padding-top:0" id="cuenta"><div class="ancho">
+  <h2>¿Te compensa? Haz la cuenta.</h2>
+  <p class="entrada">Pon cifras aproximadas. El cálculo se hace en tu pantalla y no nos llega nada.</p>
+  <div class="calc">
+    <form id="calc" onsubmit="return false">
+      <div class="campo"><label for="c-ab">Presupuestos abiertos hoy <output id="o-ab"></output></label><input id="c-ab" type="range" min="0" max="80" value="20"></div>
+      <div class="campo"><label for="c-im">Importe medio <output id="o-im"></output></label><input id="c-im" type="range" min="1000" max="20000" step="250" value="6000"></div>
+      <div class="campo"><label for="c-ma">Margen aproximado <output id="o-ma"></output></label><input id="c-ma" type="range" min="5" max="50" value="25"></div>
+      <div class="campo"><label for="c-di">Días hasta poder instalar <output id="o-di"></output></label><input id="c-di" type="range" min="5" max="120" step="5" value="30"></div>
+      <p class="nota">Suponemos que se recuperaría un 4 % de los abiertos y lo dejamos en la mitad por prudencia. Es una suposición nuestra, no un resultado medido con clientes.</p>
+    </form>
+    <div class="res cielo"><div class="nube" style="background-image:var(--n2);width:90%;aspect-ratio:2.02;right:-22%;top:3%"></div>
+      <div class="cristal"><div aria-live="polite" id="res"></div><button class="btn" type="button" id="copiar">Copiar mi cuenta</button></div></div>
+  </div>
+</div></section>
+
+<section class="seccion" style="padding-top:0" id="nathan"><div class="ancho nathan">
+  <div class="cielo"><div class="nube" style="background-image:var(--n1);width:120%;aspect-ratio:2.07;left:-36%;top:14%"></div>
+    <svg viewBox="0 0 420 330" aria-hidden="true"><path d="M0 238h420v92H0z" fill="#C99A63"/><path d="M0 238h420v10H0z" fill="#E0B782"/><path d="M96 74a10 10 0 0 1 10-10h208a10 10 0 0 1 10 10v140H96Z" fill="#22384F"/><path d="M106 74h208v130H106z" fill="#F3F8FD"/><g fill="#fff" stroke="#CFDFEE"><rect x="118" y="100" width="56" height="34" rx="5" stroke="#FFC23C" stroke-width="3"/><rect x="118" y="142" width="56" height="34" rx="5"/><rect x="182" y="100" width="56" height="34" rx="5"/><rect x="182" y="142" width="56" height="34" rx="5"/><rect x="246" y="100" width="56" height="34" rx="5"/></g><path d="M118 86h40M182 86h34M246 86h28" stroke="#0D2B4B" stroke-width="5" stroke-linecap="round"/><path d="M262 117l7 7 13-15" fill="none" stroke="#1E8A57" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 214h276l14 24H58Z" fill="#DCE6EF"/><path d="M58 238h304v6H58z" fill="#A9BACA"/><path d="M352 262h44v34a16 16 0 0 1-16 16h-12a16 16 0 0 1-16-16Z" fill="#fff"/><path d="M396 270h6a10 10 0 0 1 0 22h-6" fill="none" stroke="#fff" stroke-width="6"/><ellipse cx="374" cy="263" rx="22" ry="5" fill="#6B4425"/><path d="M36 268l92-8 6 44-92 8Z" fill="#fff"/><path d="M50 280l58-5M52 291l44-4" stroke="#9DB9D3" stroke-width="4" stroke-linecap="round"/><path d="M146 296l64-18 4 6-62 20Z" fill="#0B62B8"/></svg></div>
+  <div><h2>Soy Nathan.</h2>
+    <p>Estoy empezando y lo digo claro: <strong>todavía no tengo clientes que enseñar.</strong> No verás logotipos ni opiniones aquí hasta que sean de verdad.</p>
+    <p>Por eso empiezo con un trabajo pequeño, un precio cerrado y un tablero que puedes tocar antes de hablar conmigo.</p>
+    <p>Vivo en Alcobendas. Todo se hace por videollamada y, si seguimos adelante, en Madrid también podemos vernos.</p></div>
+</div></section>
+
+<section class="seccion" style="padding-top:0" id="preguntas"><div class="ancho faq">
+  <h2>Antes de decidir</h2>
+  <div>
+    <details><summary>Ya tengo un programa que lo hace</summary><div><p>Perfecto. Pídele que te enseñe los presupuestos que llevan más de una semana sin que nadie haga nada. Si salen, no nos necesitas.</p></div></details>
+    <details><summary>¿Tengo que daros datos de mis clientes?</summary><div><p>No. Trabajamos con número de presupuesto, fecha, importe, estado y responsable. Antes de recibir la lista firmamos por escrito cómo se usa y cuándo se borra.</p></div></details>
+    <details><summary>Estoy hasta arriba de trabajo</summary><div><p>Entonces no necesitas más ventas. Puede servirte saber cuáles rechazar o aplazar. Si tardas más de 60 días en instalar, seguramente no sea el momento.</p></div></details>
+    <details><summary>¿Cuántas ventas voy a recuperar?</summary><div><p>No lo sabemos y no te daremos una cifra. Lo que sí queda claro es qué presupuestos siguen vivos, quién se ocupa y qué día.</p></div></details>
+    <details><summary>¿Me tramitáis la ayuda de ventanas?</summary><div><p>No. La solicitud sigue la vía que marcan las bases del plan, normalmente a través de la empresa instaladora adherida. Nosotros solo seguimos tus presupuestos.</p></div></details>
+    <details><summary>¿Trabajáis fuera de Madrid?</summary><div><p>Sí. El servicio se hace online en toda España.</p></div></details>
+  </div>
+</div></section>
+
+<section class="cielo final">
+  <div class="nube deriva" style="background-image:var(--n1);width:min(1000px,90vw);aspect-ratio:2.07;left:-14%;bottom:-6%"></div><div class="nube deriva b" style="background-image:var(--n3);width:min(1000px,96vw);aspect-ratio:2.87;right:-16%;bottom:-2%"></div><div class="nube" style="background-image:var(--n4);width:min(420px,50vw);aspect-ratio:2;left:9%;top:9%"></div>
+  <div class="ancho"><h2>¿Cuántos tienes abiertos hoy?</h2><p>Si puedes responder sin buscar, quizá no nos necesites.</p><a class="btn" href="#cuenta">Hacer la cuenta</a></div>
+</section>
+</main>
+
+<footer class="pie"><div class="ancho">
+  <a class="logo" href="#inicio" aria-label="VISTO, volver arriba"><span class="dia">{{LOGO_DIA}}</span><span class="noche">{{LOGO_NOCHE}}</span></a>
+  <div class="legal">
+    <details><summary>Aviso legal (borrador sin validar)</summary><div><p>Titular: <span class="marca-pend">nombre y apellidos</span>. NIF: <span class="marca-pend">pendiente</span>. Domicilio: <span class="marca-pend">pendiente</span>. Correo: <span class="marca-pend">pendiente</span>.</p><p>Esta web describe un servicio de organización de presupuestos para empresas. El tablero y sus datos son ficticios. El resultado de la calculadora es orientativo y no es una oferta ni una previsión de ingresos.</p><p>Los precios no incluyen IVA. Las condiciones que obligan a ambas partes son las del contrato firmado.</p><p>VISTO es un nombre de trabajo. Su disponibilidad como marca no está comprobada.</p></div></details>
+    <details><summary>Privacidad (borrador sin validar)</summary><div><p>Esta página no tiene formularios de envío, analítica ni cookies de seguimiento. Tu navegador guarda una sola preferencia: el modo día o noche.</p><p>Las cifras de la calculadora y del tablero no salen de tu dispositivo.</p><p>El proveedor de alojamiento puede registrar datos técnicos, como la dirección IP: <span class="marca-pend">proveedor, finalidad y plazo pendientes</span>.</p><p>Si más adelante se añade una forma de contacto, aquí constarán el responsable, la finalidad, la base legal, el plazo y cómo ejercer tus derechos ante él y ante la Agencia Española de Protección de Datos.</p></div></details>
+  </div>
+</div></footer>
+<dialog id="informe" aria-labelledby="inf-t"></dialog>
+<div class="aviso-flot" id="flot" role="status"></div>
+<script>{{JS}}</script>
+</body>
+</html>

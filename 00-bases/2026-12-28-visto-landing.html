@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VISTO — Ningún presupuesto sin próximo paso · Ventanas y cerramientos, Madrid</title>
+<meta name="description" content="Sistema de seguimiento de presupuestos para instaladoras de ventanas y cerramientos en la Comunidad de Madrid. Avisos 48 h, seguimiento D+2/D+7/D+14 e informe de viernes.">
+<style>
+:root{--lacado:#f6f5f1;--blanco:#fff;--grafito:#23272a;--junta:#101315;--vidrio:#c9ded4;--vidrio-pale:#e8f1ec;--cinta:#f2c230;--muted:#68707a;--borde:#d8dbd6;--rojo:#b42318;--verde:#176b43}
+*{box-sizing:border-box}body{margin:0;background:var(--lacado);color:var(--grafito);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}
+.tape{height:30px;background:repeating-linear-gradient(90deg,var(--cinta) 0 58px,#e3b51d 58px 59px);border-bottom:3px solid var(--junta);display:flex;align-items:center;gap:58px;padding:0 14px;font-size:11px;overflow:hidden;white-space:nowrap;color:#3a3005}
+header{padding:52px 0 26px}.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.logo{font-size:clamp(64px,11vw,118px);line-height:.95;font-weight:850;letter-spacing:-.045em;margin:6px 0}.logo em{font-style:normal;color:var(--verde)}
+.promise{font-size:clamp(24px,4vw,38px);font-weight:750;letter-spacing:-.02em;max-width:860px;margin:10px 0}
+.lede{font-size:18px;color:#3d454d;max-width:800px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.badge{border:1.5px solid var(--grafito);background:var(--blanco);padding:6px 12px;border-radius:999px;font-size:13px}
+.badge.dark{background:var(--junta);color:#fff}.badge.tapeb{background:var(--cinta);border-color:var(--junta);font-weight:700}
+.window{background:var(--blanco);border:3px solid var(--grafito);border-radius:4px;box-shadow:14px 14px 0 var(--vidrio);margin:32px 0 8px;overflow:hidden}
+.window-bar{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:2px solid var(--grafito);background:var(--vidrio-pale);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.window-grid{display:grid;grid-template-columns:1.15fr .85fr}
+.pane{padding:26px;border-right:10px solid var(--grafito);background:linear-gradient(115deg,rgba(201,222,212,.55) 0 18%,rgba(255,255,255,0) 18% 42%,rgba(201,222,212,.35) 42% 52%,rgba(255,255,255,0) 52%)}
+.profile{padding:26px;background:#fbfbfa}.pane h2,.profile h2{margin:0 0 10px;font-size:24px;letter-spacing:-.02em}
+.dim{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:14px 0}
+.dim:before,.dim:after{content:"";height:1px;background:var(--grafito);flex:1}
+.dim span{border:1px solid var(--grafito);background:#fff;padding:2px 8px;border-radius:3px;color:var(--grafito)}
+section{padding:42px 0 6px}h2.sec{font-size:clamp(28px,4.4vw,42px);letter-spacing:-.03em;margin:0 0 8px}
+.sec-sub{color:var(--muted);max-width:820px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--blanco);border:1.5px solid var(--borde);border-top:6px solid var(--grafito);border-radius:6px;padding:20px}
+.card.glass{border-top-color:var(--vidrio)}.card.tape-c{border-top-color:var(--cinta)}
+.card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:#3d454d}
+.big{font-size:38px;font-weight:850;letter-spacing:-.03em;display:block;line-height:1.05}
+.small{color:var(--muted);font-size:13px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:18px 0}
+.step{background:var(--blanco);border:2px solid var(--grafito);border-radius:6px;padding:12px 14px;flex:1 1 150px}
+.step b{display:block}.step span{color:var(--muted);font-size:13px}.arrow{align-self:center;font-weight:900}
+.price{font-size:34px;font-weight:850;letter-spacing:-.03em}
+table{width:100%;border-collapse:collapse;background:var(--blanco);border:1.5px solid var(--borde)}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #e9ebe7;font-size:15px;vertical-align:top}
+th{background:var(--vidrio-pale);font-size:12px;text-transform:uppercase;letter-spacing:.07em}
+.note{border-left:6px solid var(--cinta);background:#fffdf2;padding:16px 18px;border-radius:0 6px 6px 0}
+.note.risk{border-left-color:var(--rojo);background:#fff8f7}
+/* calculadora */
+.calc{background:var(--blanco);border:3px solid var(--grafito);border-radius:6px;box-shadow:14px 14px 0 var(--cinta);padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.calc label{display:block;font-weight:700;margin:16px 0 6px}.calc label:first-child{margin-top:0}
+.calc input[type=number]{width:100%;font:inherit;padding:11px 13px;border:1.5px solid var(--grafito);border-radius:6px}
+.calc input[type=range]{width:100%;accent-color:var(--verde)}
+.calc .out{background:var(--vidrio-pale);border:1.5px solid var(--borde);border-radius:6px;padding:20px}
+.calc .out .row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--borde)}
+.calc .out .row:last-child{border-bottom:0}.calc .val{font-weight:850;white-space:nowrap}
+.onepager{background:var(--blanco);border:3px solid var(--junta);border-radius:6px;padding:30px}
+.onepager h3{margin:0 0 4px;font-size:28px;letter-spacing:-.02em}
+.verdict{background:var(--junta);color:#f4f6f4;border-radius:8px;padding:34px;margin:44px 0 60px;box-shadow:14px 14px 0 var(--vidrio)}
+.verdict h2{margin:0 0 12px;font-size:clamp(28px,4.4vw,42px);letter-spacing:-.03em}
+.verdict p{color:#d7ddd9;max-width:860px;font-size:17px}.verdict .promise2{color:#fff;font-size:22px;font-weight:800}
+footer{padding:0 0 46px;color:var(--muted);font-size:13px}
+ul{padding-left:20px}li{margin:6px 0}a{color:var(--verde);font-weight:650}
+@media(max-width:820px){.window-grid,.calc{grid-template-columns:1fr}.pane{border-right:0;border-bottom:10px solid var(--grafito)}.arrow{display:none}}
+@media print{body{background:#fff}.tape,.calc input{display:none}section{padding:18px 0}.onepager{break-inside:avoid}}
+</style></head>
+<body>
+<div class="tape mono" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span><span>110</span><span>120 cm · medición de hueco</span></div>
+
+<header class="wrap">
+<p class="kicker">Ventanas y cerramientos · Comunidad de Madrid · online, presencial ocasional en Madrid</p>
+<div class="logo">VISTO<em>.</em></div>
+<p class="promise">Ningún presupuesto sin próximo paso.</p>
+<p class="lede">Mides los huecos, calculas perfil y vidrio, mandas el presupuesto… y ahí se abre el hueco de verdad: el cliente compara, no contesta y nadie cierra la junta entre «presupuesto enviado» y «decisión». VISTO es el sistema que la cierra: ficha única, responsable, aviso a las 48 h y seguimiento D+2 / D+7 / D+14 hasta ganado o perdido con motivo.</p>
+<div class="badges">
+<span class="badge dark">Sin otro CRM</span><span class="badge">Sobre tus herramientas</span>
+<span class="badge tapeb">Plan Renove: solicitudes 13/01/2027–31/08/2027</span>
+<span class="badge">Entrada: 40 presupuestos por 290 €</span>
+</div>
+
+<div class="window">
+<div class="window-bar"><span>Sección de perfil · el problema</span><span class="mono">escala 1:1</span></div>
+<div class="window-grid">
+<div class="pane"><h2>El presupuesto no se pierde por precio. Se enfría por silencio.</h2>
+<p>WhatsApp, libreta, correo, la cabeza del comercial. Sin ficha única ni fecha de próximo paso, un presupuesto de 7.000 € puede llevar tres semanas sin que nadie lo toque — y tú enterarte cuando el cliente ya firmó con otro.</p>
+<div class="dim"><span>presupuesto enviado</span></div>
+<div class="dim"><span>48 h sin movimiento → aviso</span></div>
+<div class="dim"><span>D+2 · D+7 · D+14 → decisión</span></div></div>
+<div class="profile"><h2>Lo que queda cerrado</h2>
+<ul>
+<li>Cada solicitud con responsable y próxima acción con fecha.</li>
+<li>Aviso a las 48 h y crítico a los 7 días sin movimiento.</li>
+<li>Informe de viernes: abiertos, valor en juego, vencidos y motivos de pérdida.</li>
+<li>Si eres empresa adherida: control de firmas, subsanaciones y documentación del Plan Renove.</li>
+</ul>
+<p class="small">Perfil, vidrio y junta los calculas tú. VISTO cierra la otra junta.</p></div>
+</div></div>
+</header>
+
+<main class="wrap">
+
+<section>
+<h2 class="sec">Calculadora de fuga de presupuestos</h2>
+<p class="sec-sub">Pon tus números. Es una cuenta de servilleta con supuestos tuyos, no una promesa: sirve para ver cuánto vale lo que hoy está abierto y cuánto costaría que se enfriara una parte.</p>
+<div class="calc">
+<div>
+<label for="n">Presupuestos abiertos hoy</label>
+<input id="n" type="number" min="0" max="500" value="40">
+<label for="ticket">Ticket medio por vivienda (€)</label>
+<input id="ticket" type="number" min="0" max="50000" step="10" value="7410">
+<p class="small">7.410 € es la inversión media por vivienda de la edición anterior del Plan Renove (dato público). Pon tu ticket real si lo conoces.</p>
+<label for="fuga">De esos abiertos, ¿qué % lleva más de una semana sin seguimiento? <span class="mono" id="fuga-val">50 %</span></label>
+<input id="fuga" type="range" min="0" max="100" value="50">
+<label for="rescate">Si se siguieran bien, ¿qué % crees que se podría rescatar o cerrar? <span class="mono" id="rescate-val">10 %</span></label>
+<input id="rescate" type="range" min="0" max="50" value="10">
+</div>
+<div class="out" aria-live="polite">
+<div class="row"><span>Valor en juego (abiertos)</span><span class="val mono" id="o-total">—</span></div>
+<div class="row"><span>En riesgo de enfriarse</span><span class="val mono" id="o-riesgo">—</span></div>
+<div class="row"><span>Rescatable según tu supuesto</span><span class="val mono" id="o-rescate">—</span></div>
+<div class="row"><span>Obras rescatadas equivalentes</span><span class="val mono" id="o-obras">—</span></div>
+<div class="row"><span>Poner al día hasta 40 presupuestos</span><span class="val mono">290 €</span></div>
+<p class="small">Facturación, no beneficio: tu margen lo sabes tú. VISTO no promete obras ni ayudas; promete que ningún presupuesto quede sin próximo paso, responsable y fecha. Si en el diagnóstico no hay abiertos ni dolor, se dice y no se vende nada.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2 class="sec">El sistema, de la entrada a la instalación</h2>
+<div class="flow">
+<div class="step"><b>Entrada única</b><span>WhatsApp, teléfono, web, portal o tienda → ficha única</span></div><span class="arrow">→</span>
+<div class="step"><b>Responsable + fecha</b><span>Sin asignar y sin próxima acción: objetivo cero</span></div><span class="arrow">→</span>
+<div class="step"><b>Aviso 48 h / 7 días</b><span>Si no hay movimiento, salta solo</span></div><span class="arrow">→</span>
+<div class="step"><b>Medición</b><span>Confirmación y recordatorio al cliente</span></div><span class="arrow">→</span>
+<div class="step"><b>D+2 / D+7 / D+14</b><span>Plantillas aprobadas por ti, tono de tienda</span></div><span class="arrow">→</span>
+<div class="step"><b>Decisión</b><span>Ganado o perdido con motivo, nunca en el aire</span></div><span class="arrow">→</span>
+<div class="step"><b>Fabricación → instalación</b><span>Hitos avisados, reseña y reactivación</span></div>
+</div>
+<div class="grid">
+<div class="card tape-c"><span class="big">48 h</span><p>Primer aviso sin movimiento. A los 7 días, crítico: decisión o cierre con motivo.</p></div>
+<div class="card glass"><span class="big">Viernes</span><p>Informe de una página: abiertos, valor en juego, vencidos, sin responsable y expedientes con fecha encima.</p></div>
+<div class="card"><span class="big">0</span><p>Presupuestos sin responsable ni próxima acción. Ese es el número que VISTO persigue cada semana.</p></div>
+</div>
+</section>
+
+<section>
+<h2 class="sec">Precios claros, entrada pequeña</h2>
+<p class="sec-sub">Online por defecto; reunión presencial en Madrid solo como plus si la pides. Sin permanencia en la entrada. Impuestos según factura.</p>
+<table>
+<thead><tr><th>Nivel</th><th>Qué incluye</th><th>Precio</th></tr></thead>
+<tbody>
+<tr><td><strong>Diagnóstico</strong></td><td>20 minutos online con tus números: abiertos, antigüedad, quién sigue y qué pasa tras 15 días de silencio. Si no encaja, se dice.</td><td class="mono">Gratuito</td></tr>
+<tr><td><strong>Puesta al día</strong></td><td>Hasta 40 presupuestos abiertos con estado, responsable, próxima acción y fecha + tablero e informe de una página.</td><td class="mono"><strong>290 €</strong></td></tr>
+<tr><td><strong>Sistema VISTO</strong></td><td>Flujo completo implantado sobre tus herramientas: entradas, estados, avisos, secuencia D+2/D+7/D+14, plantillas y formación de 60 minutos.</td><td class="mono"><strong>900 €</strong></td></tr>
+<tr><td><strong>Básico</strong></td><td>Revisión semanal del tablero e informe mensual de una página.</td><td class="mono"><strong>99 €/mes</strong></td></tr>
+<tr><td><strong>Control</strong></td><td>Control activo del cumplimiento e informe con reunión mensual. Condicionado a cumplimiento medible definido antes de cobrar.</td><td class="mono"><strong>290 €/mes</strong></td></tr>
+</tbody></table>
+<p class="note" style="margin-top:16px"><strong>Garantía técnica, lo único garantizado:</strong> si el sistema entregado no funciona como se acordó por escrito, se corrige sin coste o se devuelve la parte proporcional. No se garantizan obras, facturación ni concesión de ayudas: eso depende de precio, confianza, fondos y cumplimiento.</p>
+</section>
+
+<section>
+<h2 class="sec">Plan Renove de Ventanas: la fecha manda</h2>
+<p class="sec-sub">Solicitudes del <strong>13/01/2027 al 31/08/2027</strong>, por orden de registro hasta agotar fondos. La edición anterior agotó el crédito. En ese periodo, un expediente sin firma o una subsanación sin responder (10 días hábiles) puede costar el incentivo reservado.</p>
+<div class="grid">
+<div class="card"><h3>Guía para instaladoras</h3><p>Fechas oficiales, cuantías, dónde se quedan abiertos los expedientes y la rutina de viernes de 15 minutos. Sin prometer concesión: la ayuda depende de fondos y cumplimiento.</p>
+<p style="margin-top:12px"><a href="../03-oferta-y-ventas/2026-12-28-guia-plan-renove-instaladoras.md">Leer la guía Plan Renove →</a></p></div>
+<div class="card glass"><h3>Control de expedientes</h3><p>Módulo temporal ene–ago 2027 para empresas adheridas: firma doble, subsanaciones y documentación con responsable y fecha. VISTO controla y avisa; no tramita ni promete la ayuda.</p></div>
+<div class="card tape-c"><h3>Demo con 40 presupuestos</h3><p>Tablero ficticio con avisos 48 h/7 días, informe de viernes y checklist de documentos. Datos inventados, dicho de frente.</p>
+<p style="margin-top:12px"><a href="../04-demo-y-automatizaciones/demo-agencia-ganadora/index.html">Ver la demo ficticia →</a></p></div>
+</div>
+</section>
+
+<section>
+<h2 class="sec">One-pager</h2>
+<p class="sec-sub">La propuesta en una página, lista para imprimir o adjuntar tras el diagnóstico.</p>
+<div class="onepager">
+<p class="kicker">VISTO · ventanas y cerramientos · Madrid</p>
+<h3>Ningún presupuesto sin próximo paso.</h3>
+<p><strong>Tu situación (diagnóstico):</strong> [X] presupuestos abiertos · [Y] € en juego · seguimiento actual: [ ] · empresa adherida al Plan Renove: [sí/no].</p>
+<p><strong>Lo que hacemos:</strong> puesta al día de hasta 40 presupuestos abiertos —estado real, último contacto, importe, responsable, próxima acción y fecha— y reactivación con tus plantillas aprobadas. Entrega: tablero ordenado + informe de una página en plazo cerrado por escrito.</p>
+<p><strong>Precio:</strong> <span class="mono"><strong>290 €</strong></span>, cobro antes de empezar, sin permanencia. Después, si encaja: sistema completo 900 € · básico 99 €/mes · control 290 €/mes condicionado a cumplimiento medible.</p>
+<p><strong>Garantía técnica:</strong> si el sistema no funciona como acordado, lo corregimos sin coste o devolvemos la parte proporcional.</p>
+<p><strong>No prometemos:</strong> obras cerradas, clientes del Plan Renove ni concesión, importe o plazo de ninguna ayuda.</p>
+<p><strong>Necesitamos de ti:</strong> acceso o exportación de tus presupuestos, plantillas aprobadas, un responsable interno y autorización escrita para contactar a tus clientes si aplica.</p>
+<p class="small">Online por defecto; presencial ocasional en Madrid si lo pides. Siguiente paso: diagnóstico gratuito de 20 minutos con tus números.</p>
+</div>
+</section>
+
+<section>
+<h2 class="sec">Objeciones de tienda, respuestas de tienda</h2>
+<div class="grid">
+<div class="card"><h3>«Ya tengo un programa de cerramientos.»</h3><p>Perfecto, no te vendemos otro. VISTO es el control de que ningún presupuesto quede sin próximo paso, sobre tu programa. Si ya se cumple, no nos necesitas.</p></div>
+<div class="card"><h3>«Estoy saturado de obra.»</h3><p>Entonces no te vendemos más demanda: la puesta al día cierra o descarta lo abierto y evita que caduquen expedientes del plan.</p></div>
+<div class="card"><h3>«No quiero que un tercero hable con mis clientes.»</h3><p>Nadie habla con nadie sin tu autorización y tus plantillas aprobadas. Puede enviarlo tu equipo; el control es el mismo.</p></div>
+<div class="card"><h3>«¿Me garantizas la ayuda?»</h3><p>No. Depende de fondos, orden de registro y cumplimiento. Garantizamos el sistema y que ningún presupuesto o expediente quede sin próximo paso.</p></div>
+</div>
+</section>
+
+<div class="verdict">
+<p class="kicker" style="color:#aeb8b2">Siguiente paso</p>
+<h2>¿Cuántos presupuestos tienes abiertos hoy?</h2>
+<p>Diagnóstico gratuito de 20 minutos, online, con tus números. Si hay presupuestos enfriándose, empezamos por poner al día hasta 40 por 290 €. Si no los hay, te lo decimos y no te vendemos nada.</p>
+<p class="promise2">VISTO. Ningún presupuesto sin próximo paso.</p>
+<p class="small" style="color:#aeb8b2">Fuentes: FENERCOM, Plan Renove de Ventanas 2026 (ficha oficial) · BOCM 09/12/2026 · balance de la edición anterior. Preparación 28-12-2026; sin contactar empresas todavía.</p>
+</div>
+</main>
+<footer class="wrap">VISTO · preparación provisional 28-12-2026 · oferta: 03-oferta-y-ventas/2026-12-28-oferta-agencia-ganadora.md · guía: 03-oferta-y-ventas/2026-12-28-guia-plan-renove-instaladoras.md · demo ficticia: 04-demo-y-automatizaciones/demo-agencia-ganadora/</footer>
+<script>
+const eur=n=>Math.round(n).toLocaleString("es-ES")+" €";
+function calc(){
+ const n=Math.max(0,+document.getElementById("n").value||0);
+ const ticket=Math.max(0,+document.getElementById("ticket").value||0);
+ const fuga=+document.getElementById("fuga").value, rescate=+document.getElementById("rescate").value;
+ document.getElementById("fuga-val").textContent=fuga+" %";
+ document.getElementById("rescate-val").textContent=rescate+" %";
+ const total=n*ticket, riesgo=total*fuga/100, rescatable=riesgo*rescate/100;
+ document.getElementById("o-total").textContent=eur(total);
+ document.getElementById("o-riesgo").textContent=eur(riesgo);
+ document.getElementById("o-rescate").textContent=eur(rescatable);
+ document.getElementById("o-obras").textContent=ticket>0?(rescatable/ticket).toLocaleString("es-ES",{maximumFractionDigits:1}):"—";
+}
+["n","ticket","fuga","rescate"].forEach(id=>document.getElementById(id).addEventListener("input",calc));
+calc();
+</script>
+<aside style="max-width:900px;margin:24px auto;padding:18px 22px;border:1px solid rgba(0,0,0,.12);border-radius:20px;font-family:system-ui"><strong>Alternativa menor:</strong> hasta 20 presupuestos por 170 € sin IVA, una vez por empresa, solo ante objeción de precio. Precios principales: 290/900/99/290 € sin IVA. Contacto: pendiente de validación.</aside></body></html>

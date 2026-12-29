@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VISTO — Demo ficticia · Ningún presupuesto sin próximo paso</title>
+<style>
+:root{--lacado:#f7f6f2;--blanco:#fff;--grafito:#23272a;--junta:#111416;--vidrio:#cfe3dc;--vidrio2:#e7f0ec;--cinta:#f2c230;--muted:#6b7280;--borde:#d9dcd8;--rojo:#b42318;--verde:#177245}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--lacado);color:var(--grafito)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tape{height:26px;background:repeating-linear-gradient(90deg,var(--cinta) 0 46px,#e8b91f 46px 47px);border-bottom:2px solid var(--junta);display:flex;align-items:center;gap:46px;padding:0 12px;font-size:11px;overflow:hidden;white-space:nowrap}
+header,main{max-width:1180px;margin:auto;padding:28px 20px 10px}main{padding-top:8px;padding-bottom:50px}
+.logo{font-size:44px;font-weight:800;letter-spacing:-.04em}.logo span{color:var(--verde)}
+.promise{font-size:22px;margin:4px 0}.sub{color:var(--muted);max-width:820px;line-height:1.55}
+.badge{display:inline-block;background:var(--junta);color:#fff;padding:5px 10px;border-radius:999px;font-size:12px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--blanco);border:1px solid var(--borde);border-top:5px solid var(--grafito);padding:16px;border-radius:6px}
+.card.alert{border-top-color:var(--cinta)}.card.crit{border-top-color:var(--rojo)}.card b{font-size:28px;display:block}.card small{color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+button,input,select{font:inherit;padding:10px 13px;border:1px solid var(--grafito);border-radius:6px;background:#fff}
+button{cursor:pointer}button.active{background:var(--grafito);color:#fff}
+.tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--borde)}
+table{width:100%;border-collapse:collapse;min-width:860px}
+th,td{padding:11px;text-align:left;border-bottom:1px solid #eceeec;font-size:14px;vertical-align:top}
+th{background:var(--vidrio2);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.pill{display:inline-block;padding:3px 8px;border-radius:999px;background:var(--vidrio);font-size:12px;white-space:nowrap}
+.pill.late{background:#fff3cd;color:#7a5b00;font-weight:700}.pill.crit{background:#fde8e5;color:var(--rojo);font-weight:700}.pill.ok{background:#e2f2e7;color:var(--verde)}
+.next{font-weight:700}.small{color:var(--muted);font-size:12px}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.box{background:#fff;border:1px solid var(--borde);border-left:6px solid var(--vidrio);padding:18px;border-radius:6px;line-height:1.6}
+.box.tape-b{border-left-color:var(--cinta)} .box h2{margin-top:0;font-size:19px}
+.box ul{padding-left:20px;margin:8px 0}.check{list-style:none;padding:0}.check li{margin:10px 0}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.check input{margin-top:4px;width:18px;height:18px}
+.done{text-decoration:line-through;color:var(--muted)}
+.pipeline{display:flex;flex-wrap:wrap;gap:8px}.pipeline span{background:var(--vidrio2);border:1px solid var(--borde);padding:6px 10px;border-radius:999px;font-size:13px}
+@media(max-width:820px){.panel{grid-template-columns:1fr}}
+@media print{.controls,.tape,button{display:none}body{background:#fff}}
+</style></head>
+<body>
+<div class="tape mono" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span><span>100 cm</span><span>medición de hueco</span></div>
+<header>
+<span class="badge">DEMO FICTICIA · 40 presupuestos inventados · sin datos reales · no se guarda ni se envía nada</span>
+<div class="logo">VISTO<span>.</span></div>
+<p class="promise"><strong>Ningún presupuesto sin próximo paso.</strong></p>
+<p class="sub">Tablero de ejemplo para una instaladora de ventanas: ficha única, responsable, estado y próximo paso con fecha. Aviso a las <strong>48 h</strong> sin movimiento y aviso crítico a los <strong>7 días</strong>. Seguimiento D+2 / D+7 / D+14 hasta decisión con motivo.</p>
+</header>
+<main>
+<section class="metrics" id="metrics" aria-label="Métricas"></section>
+<div class="box" style="margin:14px 0"><h2>Estados del tablero</h2><div class="pipeline" id="pipeline"></div>
+<p class="small">Flujo: solicitud nueva → visita de medición → medición hecha → presupuesto enviado → en seguimiento → ganado / perdido con motivo → fabricación → instalación → reseña / reactivación.</p></div>
+
+<div class="controls">
+<input id="q" type="search" placeholder="Buscar cliente, zona, huecos o G-001…" aria-label="Buscar">
+<select id="owner" aria-label="Responsable"><option value="">Todos los responsables</option></select>
+<select id="state" aria-label="Estado"><option value="">Todos los estados</option></select>
+<button data-filter="all" class="active">Todos (40)</button>
+<button data-filter="late48">Avisos 48 h</button>
+<button data-filter="late7">Críticos 7 días</button>
+<button data-filter="open">Abiertos</button>
+<button data-filter="plan">Plan Renove pendiente</button>
+<button data-filter="won">Ganados</button>
+<button id="reset">Reiniciar demo</button>
+</div>
+<div class="tablewrap"><table aria-label="40 presupuestos ficticios">
+<thead><tr><th>Ref. / cliente ficticio</th><th>Huecos / zona</th><th>Estado</th><th>Importe</th><th>Responsable</th><th>Próximo paso</th><th>Acción</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p class="small" id="count"></p>
+<p class="small">Pulsa «Registrar contacto» para simular el seguimiento: el aviso se apaga, se asigna responsable si faltaba y el próximo paso avanza D+2 → D+7 → D+14 → decisión. Todo ocurre en tu navegador.</p>
+
+<section class="panel">
+<div class="box tape-b"><h2>Informe de viernes (ejemplo, se recalcula solo)</h2><div id="friday"></div>
+<p class="small">Esto es lo que miraría el dueño en 5 minutos cada viernes: qué se enfría, qué vale, quién lo lleva y qué expedientes tienen fecha encima. Sin informe, el tablero es decoración.</p></div>
+
+<div class="box"><h2>Checklist de documentos · Plan Renove</h2>
+<p class="small">Solo si la instaladora es empresa adherida. VISTO controla y avisa; <strong>no tramita ni promete la ayuda</strong>: la concesión depende de fondos por orden de registro y de cumplir requisitos y plazos.</p>
+<ul class="check" id="checklist"></ul>
+<p class="small" id="check-progress"></p></div>
+</section>
+
+<section class="panel">
+<div class="box"><h2>El sistema, de la entrada a la instalación</h2>
+<p class="mono">WhatsApp / teléfono / web / portal / tienda → ficha única → responsable → próxima acción → aviso 48 h → medición → presupuesto → D+2 / D+7 / D+14 → decisión → fabricación → instalación → reseña / reactivación</p>
+<p>Perfil, vidrio y junta los calcula la instaladora. VISTO cierra la otra junta: la que hay entre «presupuesto enviado» y «decisión».</p></div>
+<div class="box"><h2>Entrada pequeña, sin humo</h2>
+<ul><li><strong>290 €</strong> — poner al día hasta 40 presupuestos abiertos: estado, responsable, próxima acción y fecha + informe de una página.</li>
+<li><strong>900 €</strong> — sistema completo implantado sobre tus herramientas.</li>
+<li><strong>99 €/mes</strong> básico · <strong>290 €/mes</strong> control condicionado a cumplimiento medible.</li></ul>
+<p class="small">Si en el diagnóstico no hay presupuestos abiertos ni dolor, se dice y no se vende. No se prometen obras ni ayudas concedidas.</p></div>
+</section>
+</main>
+<script>
+const INITIAL=[{"id": "G-001", "client": "Familia Ejemplo 01", "zone": "Alcobendas · piso", "holes": "10 huecos · PVC blanco", "amount": 9940, "state": "Presupuesto enviado", "owner": "Lucía", "step": "Seguimiento D+2", "hours": 52, "plan": "Firma pendiente"}, {"id": "G-002", "client": "Familia Ejemplo 02", "zone": "San Sebastián de los Reyes · piso", "holes": "5 huecos · PVC antracita", "amount": 5170, "state": "Medición hecha", "owner": "Marco", "step": "Enviar presupuesto", "hours": 30, "plan": "—"}, {"id": "G-003", "client": "Familia Ejemplo 03", "zone": "Tres Cantos · chalet", "holes": "12 huecos · aluminio RPT", "amount": 12170, "state": "Presupuesto enviado", "owner": "Lucía", "step": "Seguimiento D+7", "hours": 96, "plan": "Subsanación · 10 días hábiles"}, {"id": "G-004", "client": "Familia Ejemplo 04", "zone": "Las Tablas · piso", "holes": "7 huecos · PVC blanco + persianas", "amount": 7410, "state": "Solicitud nueva", "owner": "Sin asignar", "step": "Asignar responsable y llamar", "hours": 55, "plan": "—"}, {"id": "G-005", "client": "Familia Ejemplo 05", "zone": "Madrid norte · piso", "holes": "14 huecos · aluminio RPT + persianas", "amount": 14400, "state": "En seguimiento", "owner": "Marco", "step": "Seguimiento D+14", "hours": 20, "plan": "Documentación pendiente"}, {"id": "G-006", "client": "Familia Ejemplo 06", "zone": "La Moraleja · chalet", "holes": "9 huecos · vidrio bajo emisivo", "amount": 9640, "state": "Ganado", "owner": "Lucía", "step": "Fabricación → instalación", "hours": 8, "plan": "Expediente creado"}, {"id": "G-007", "client": "Familia Ejemplo 07", "zone": "Valdebebas · piso", "holes": "4 huecos · PVC roble", "amount": 4880, "state": "Perdido · precio", "owner": "Marco", "step": "Reactivar en 90 días", "hours": 200, "plan": "—"}, {"id": "G-008", "client": "Familia Ejemplo 08", "zone": "Colmenar Viejo · adosado", "holes": "11 huecos · cerramiento terraza existente", "amount": 11880, "state": "Visita de medición", "owner": "Lucía", "step": "Confirmar visita", "hours": 49, "plan": "—"}, {"id": "G-009", "client": "Comunidad Ejemplo 09", "zone": "Algete · adosado", "holes": "6 huecos · PVC blanco", "amount": 7110, "state": "Presupuesto enviado", "owner": "Sin asignar", "step": "Seguimiento D+2", "hours": 73, "plan": "Firma pendiente"}, {"id": "G-010", "client": "Familia Ejemplo 10", "zone": "Madrid · comunidad", "holes": "13 huecos · PVC antracita", "amount": 14110, "state": "En seguimiento", "owner": "Marco", "step": "Seguimiento D+7", "hours": 12, "plan": "—"}, {"id": "G-011", "client": "Familia Ejemplo 11", "zone": "Alcobendas · piso", "holes": "8 huecos · aluminio RPT", "amount": 9350, "state": "Presupuesto enviado", "owner": "Lucía", "step": "Seguimiento D+14", "hours": 190, "plan": "Documentación pendiente"}, {"id": "G-012", "client": "Familia Ejemplo 12", "zone": "San Sebastián de los Reyes · piso", "holes": "3 huecos · PVC blanco + persianas", "amount": 4580, "state": "Solicitud nueva", "owner": "Sin asignar", "step": "Asignar responsable y llamar", "hours": 6, "plan": "—"}, {"id": "G-013", "client": "Familia Ejemplo 13", "zone": "Tres Cantos · chalet", "holes": "10 huecos · aluminio RPT + persianas", "amount": 11580, "state": "Medición hecha", "owner": "Marco", "step": "Enviar presupuesto", "hours": 80, "plan": "—"}, {"id": "G-014", "client": "Familia Ejemplo 14", "zone": "Las Tablas · piso", "holes": "5 huecos · vidrio bajo emisivo", "amount": 5020, "state": "En seguimiento", "owner": "Lucía", "step": "Seguimiento D+2", "hours": 50, "plan": "—"}, {"id": "G-015", "client": "Familia Ejemplo 15", "zone": "Madrid norte · piso", "holes": "12 huecos · PVC roble", "amount": 12020, "state": "Ganado", "owner": "Marco", "step": "Fabricación → instalación", "hours": 24, "plan": "Firma completa"}, {"id": "G-016", "client": "Familia Ejemplo 16", "zone": "La Moraleja · chalet", "holes": "7 huecos · cerramiento terraza existente", "amount": 7250, "state": "Presupuesto enviado", "owner": "Marco", "step": "Seguimiento D+7", "hours": 175, "plan": "Subsanación · 10 días hábiles"}, {"id": "G-017", "client": "Familia Ejemplo 17", "zone": "Valdebebas · piso", "holes": "14 huecos · PVC blanco", "amount": 14250, "state": "Visita de medición", "owner": "Lucía", "step": "Confirmar visita", "hours": 10, "plan": "—"}, {"id": "G-018", "client": "Comunidad Ejemplo 18", "zone": "Colmenar Viejo · adosado", "holes": "9 huecos · PVC antracita", "amount": 9490, "state": "Perdido · sin respuesta", "owner": "Lucía", "step": "Cerrar con motivo · reactivar 90 días", "hours": 340, "plan": "—"}, {"id": "G-019", "client": "Familia Ejemplo 19", "zone": "Algete · adosado", "holes": "4 huecos · aluminio RPT", "amount": 4720, "state": "Presupuesto enviado", "owner": "Marco", "step": "Seguimiento D+2", "hours": 47, "plan": "—"}, {"id": "G-020", "client": "Familia Ejemplo 20", "zone": "Madrid · comunidad", "holes": "11 huecos · PVC blanco + persianas", "amount": 11720, "state": "En seguimiento", "owner": "Lucía", "step": "Decisión: ganado / perdido con motivo", "hours": 168, "plan": "Firma pendiente"}, {"id": "G-021", "client": "Familia Ejemplo 21", "zone": "Alcobendas · piso", "holes": "6 huecos · aluminio RPT + persianas", "amount": 6960, "state": "Solicitud nueva", "owner": "Marco", "step": "Agendar medición", "hours": 72, "plan": "—"}, {"id": "G-022", "client": "Familia Ejemplo 22", "zone": "San Sebastián de los Reyes · piso", "holes": "13 huecos · vidrio bajo emisivo", "amount": 13950, "state": "Medición hecha", "owner": "Lucía", "step": "Enviar presupuesto", "hours": 15, "plan": "Documentación pendiente"}, {"id": "G-023", "client": "Familia Ejemplo 23", "zone": "Tres Cantos · chalet", "holes": "8 huecos · PVC roble", "amount": 9190, "state": "Presupuesto enviado", "owner": "Sin asignar", "step": "Seguimiento D+7", "hours": 120, "plan": "—"}, {"id": "G-024", "client": "Familia Ejemplo 24", "zone": "Las Tablas · piso", "holes": "3 huecos · cerramiento terraza existente", "amount": 4430, "state": "Ganado", "owner": "Lucía", "step": "Instalación programada", "hours": 4, "plan": "Documentación pendiente"}, {"id": "G-025", "client": "Familia Ejemplo 25", "zone": "Madrid norte · piso", "holes": "10 huecos · PVC blanco", "amount": 11420, "state": "En seguimiento", "owner": "Marco", "step": "Seguimiento D+14", "hours": 60, "plan": "—"}, {"id": "G-026", "client": "Familia Ejemplo 26", "zone": "La Moraleja · chalet", "holes": "5 huecos · PVC antracita", "amount": 6660, "state": "Presupuesto enviado", "owner": "Lucía", "step": "Seguimiento D+2", "hours": 240, "plan": "Firma pendiente"}, {"id": "G-027", "client": "Comunidad Ejemplo 27", "zone": "Valdebebas · piso", "holes": "12 huecos · aluminio RPT", "amount": 11860, "state": "Visita de medición", "owner": "Marco", "step": "Confirmar visita", "hours": 96, "plan": "—"}, {"id": "G-028", "client": "Familia Ejemplo 28", "zone": "Colmenar Viejo · adosado", "holes": "7 huecos · PVC blanco + persianas", "amount": 7100, "state": "Perdido · plazo", "owner": "Marco", "step": "Reactivar en 90 días", "hours": 400, "plan": "—"}, {"id": "G-029", "client": "Familia Ejemplo 29", "zone": "Algete · adosado", "holes": "14 huecos · aluminio RPT + persianas", "amount": 14090, "state": "Medición hecha", "owner": "Lucía", "step": "Enviar presupuesto", "hours": 49, "plan": "—"}, {"id": "G-030", "client": "Familia Ejemplo 30", "zone": "Madrid · comunidad", "holes": "9 huecos · vidrio bajo emisivo", "amount": 9330, "state": "En seguimiento", "owner": "Lucía", "step": "Seguimiento D+7", "hours": 36, "plan": "Subsanación · 10 días hábiles"}, {"id": "G-031", "client": "Familia Ejemplo 31", "zone": "Alcobendas · piso", "holes": "4 huecos · PVC roble", "amount": 4570, "state": "Presupuesto enviado", "owner": "Marco", "step": "Seguimiento D+14", "hours": 336, "plan": "Documentación pendiente"}, {"id": "G-032", "client": "Familia Ejemplo 32", "zone": "San Sebastián de los Reyes · piso", "holes": "11 huecos · cerramiento terraza existente", "amount": 11560, "state": "Solicitud nueva", "owner": "Sin asignar", "step": "Asignar responsable y llamar", "hours": 26, "plan": "—"}, {"id": "G-033", "client": "Familia Ejemplo 33", "zone": "Tres Cantos · chalet", "holes": "6 huecos · PVC blanco", "amount": 6800, "state": "Ganado", "owner": "Marco", "step": "Fabricación → instalación", "hours": 18, "plan": "Expediente creado"}, {"id": "G-034", "client": "Familia Ejemplo 34", "zone": "Las Tablas · piso", "holes": "13 huecos · PVC antracita", "amount": 13800, "state": "Presupuesto enviado", "owner": "Lucía", "step": "Seguimiento D+2", "hours": 65, "plan": "—"}, {"id": "G-035", "client": "Familia Ejemplo 35", "zone": "Madrid norte · piso", "holes": "8 huecos · aluminio RPT", "amount": 9040, "state": "En seguimiento", "owner": "Sin asignar", "step": "Seguimiento D+7", "hours": 200, "plan": "Firma pendiente"}, {"id": "G-036", "client": "Comunidad Ejemplo 36", "zone": "La Moraleja · chalet", "holes": "3 huecos · PVC blanco + persianas", "amount": 4270, "state": "Medición hecha", "owner": "Marco", "step": "Enviar presupuesto", "hours": 8, "plan": "—"}, {"id": "G-037", "client": "Familia Ejemplo 37", "zone": "Valdebebas · piso", "holes": "10 huecos · aluminio RPT + persianas", "amount": 11270, "state": "Presupuesto enviado", "owner": "Lucía", "step": "Seguimiento D+7", "hours": 90, "plan": "—"}, {"id": "G-038", "client": "Familia Ejemplo 38", "zone": "Colmenar Viejo · adosado", "holes": "5 huecos · vidrio bajo emisivo", "amount": 6510, "state": "Visita de medición", "owner": "Lucía", "step": "Confirmar visita", "hours": 180, "plan": "—"}, {"id": "G-039", "client": "Familia Ejemplo 39", "zone": "Algete · adosado", "holes": "12 huecos · PVC roble", "amount": 13500, "state": "En seguimiento", "owner": "Marco", "step": "Decisión: ganado / perdido con motivo", "hours": 55, "plan": "Documentación pendiente"}, {"id": "G-040", "client": "Familia Ejemplo 40", "zone": "Madrid · comunidad", "holes": "7 huecos · cerramiento terraza existente", "amount": 6940, "state": "Presupuesto enviado", "owner": "Lucía", "step": "Seguimiento D+14", "hours": 150, "plan": "Subsanación · 10 días hábiles"}];
+const CHECKS=[
+ "Expediente creado por la empresa adherida y componentes dados de alta en la sede del plan",
+ "Firma de la instaladora registrada",
+ "Firma del solicitante (certificado digital o Madrid Identifica) — sin doble firma, la reserva no es válida",
+ "Factura y pago dentro del periodo de actuaciones subvencionables (09/12/2026–31/08/2027)",
+ "Si piden subsanación: responder en 10 días hábiles, con responsable y fecha en el tablero",
+ "Documentación completa subida tras validación (~40 días; si no, requerimiento y posible liberación del incentivo)",
+ "Solicitud registrada entre el 13/01/2027 y el 31/08/2027 — fondos por orden de registro hasta agotar crédito"];
+let data=structuredClone(INITIAL), filter="all", checks=CHECKS.map(()=>false);
+const eur=n=>n.toLocaleString("es-ES")+" €";
+const isOpen=r=>!r.state.startsWith("Ganado")&&!r.state.startsWith("Perdido");
+const is48=r=>isOpen(r)&&r.hours>=48, is7=r=>isOpen(r)&&r.hours>=168;
+const planPend=r=>!["—","Firma completa","Expediente creado"].includes(r.plan);
+function render(){
+ const open=data.filter(isOpen),l48=data.filter(is48),l7=data.filter(is7),won=data.filter(r=>r.state.startsWith("Ganado")),lost=data.filter(r=>r.state.startsWith("Perdido"));
+ const value=open.reduce((s,r)=>s+r.amount,0),noOwner=open.filter(r=>r.owner==="Sin asignar").length;
+ document.getElementById("metrics").innerHTML=[
+  ["Presupuestos abiertos",open.length,"de 40 ficticios, con estado y próximo paso",""],
+  ["Valor en juego",eur(value),"suma de abiertos ficticios",""],
+  ["Avisos 48 h",l48.length,"sin movimiento: actuar hoy",l48.length?"alert":""],
+  ["Críticos 7 días",l7.length,"una semana sin tocar: decisión o cierre",l7.length?"crit":""],
+  ["Sin responsable",noOwner,"objetivo VISTO: cero",noOwner?"alert":""],
+  ["Ganados / perdidos",won.length+" / "+lost.length,"perdidos siempre con motivo",""]
+ ].map(m=>`<div class="card ${m[3]}"><small>${m[0]}</small><b>${m[1]}</b><small>${m[2]}</small></div>`).join("");
+ const counts={};data.forEach(r=>counts[r.state]=(counts[r.state]||0)+1);
+ document.getElementById("pipeline").innerHTML=Object.entries(counts).map(([s,n])=>`<span>${s}: <strong>${n}</strong></span>`).join("");
+ const q=document.getElementById("q").value.toLowerCase(),owner=document.getElementById("owner").value,st=document.getElementById("state").value;
+ const rows=data.filter(r=>{
+  if(filter==="late48"&&!is48(r))return false; if(filter==="late7"&&!is7(r))return false;
+  if(filter==="open"&&!isOpen(r))return false; if(filter==="won"&&!r.state.startsWith("Ganado"))return false;
+  if(filter==="plan"&&!planPend(r))return false;
+  if(owner&&r.owner!==owner)return false; if(st&&r.state!==st)return false;
+  return (r.id+r.client+r.zone+r.holes+r.state+r.plan).toLowerCase().includes(q);});
+ document.getElementById("count").textContent=`Mostrando ${rows.length} de 40 presupuestos ficticios.`;
+ document.getElementById("rows").innerHTML=rows.map(r=>`<tr>
+  <td><span class="mono small">${r.id}</span><br><strong>${r.client}</strong><br><span class="small">${r.zone}</span></td>
+  <td>${r.holes}<br><span class="small">Plan Renove: ${r.plan}</span></td>
+  <td><span class="pill ${is7(r)?"crit":is48(r)?"late":r.state.startsWith("Ganado")?"ok":""}">${r.state}</span><br><span class="small">${r.hours} h sin movimiento${is7(r)?" · +7 días":is48(r)?" · aviso 48 h":""}</span></td>
+  <td class="mono">${eur(r.amount)}</td><td>${r.owner}</td><td class="next">${r.step}</td>
+  <td>${isOpen(r)?`<button onclick="touch('${r.id}')">Registrar contacto</button>`:"—"}</td></tr>`).join("")
+  ||`<tr><td colspan="7">Nada con ese filtro. En VISTO, eso también es información.</td></tr>`;
+ const oldest=[...open].sort((a,b)=>b.hours-a.hours).slice(0,5);
+ const plan=data.filter(planPend);
+ document.getElementById("friday").innerHTML=`<ul>
+  <li><strong>${open.length} abiertos</strong> · ${eur(value)} en juego.</li>
+  <li><strong>${l48.length} vencidos de 48 h</strong>, de ellos <strong>${l7.length} con +7 días</strong> sin tocar.</li>
+  <li><strong>${noOwner} sin responsable</strong> — objetivo de la semana que viene: cero.</li>
+  <li><strong>${won.length} ganados</strong> a fabricación/instalación · <strong>${lost.length} perdidos</strong> con motivo registrado.</li>
+  <li><strong>${plan.length} expedientes del plan</strong> con firma, subsanación o documentación pendientes (sin prometer concesión).</li></ul>
+  <p><strong>Los 5 que más tiempo llevan abiertos:</strong></p><ul>${oldest.map(r=>`<li>${r.id} · ${r.client} — ${r.hours} h · ${eur(r.amount)} · ${r.owner} · ${r.step}</li>`).join("")}</ul>`;
+ document.getElementById("checklist").innerHTML=CHECKS.map((c,i)=>`<li><label><input type="checkbox" ${checks[i]?"checked":""} onchange="toggleCheck(${i})"><span class="${checks[i]?"done":""}">${c}</span></label></li>`).join("");
+ document.getElementById("check-progress").textContent=`${checks.filter(Boolean).length} de ${CHECKS.length} puntos marcados en esta demo. En un cliente real, cada expediente lleva su propia checklist con responsable y fecha.`;
+}
+function toggleCheck(i){checks[i]=!checks[i];render();}
+function touch(id){const r=data.find(x=>x.id===id);if(!r)return;r.hours=0;
+ if(r.owner==="Sin asignar")r.owner="Lucía";
+ if(r.step.includes("D+2"))r.step="Seguimiento D+7";
+ else if(r.step.includes("D+7"))r.step="Seguimiento D+14";
+ else if(r.step.includes("D+14"))r.step="Decisión: ganado / perdido con motivo";
+ else if(r.step.includes("Enviar presupuesto")){r.state="Presupuesto enviado";r.step="Seguimiento D+2";}
+ else if(r.step.includes("Asignar")||r.step.includes("Agendar")){r.state="Visita de medición";r.step="Confirmar visita";}
+ else if(r.step.includes("Confirmar visita")){r.state="Medición hecha";r.step="Enviar presupuesto";}
+ render();}
+document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));render();});
+document.getElementById("q").oninput=render;document.getElementById("owner").onchange=render;document.getElementById("state").onchange=render;
+document.getElementById("reset").onclick=()=>{data=structuredClone(INITIAL);checks=CHECKS.map(()=>false);render();};
+[...new Set(INITIAL.map(r=>r.owner))].forEach(o=>{const op=document.createElement("option");op.value=o;op.textContent=o;document.getElementById("owner").appendChild(op);});
+[...new Set(INITIAL.map(r=>r.state))].forEach(o=>{const op=document.createElement("option");op.value=o;op.textContent=o;document.getElementById("state").appendChild(op);});
+render();
+</script></body></html>
