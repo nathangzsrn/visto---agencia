@@ -1,0 +1,11 @@
+# Datos DESPEJADO Nathan
+- Cl@ve: sí.
+- Domicilio fiscal Alcobendas: sí.
+- Autónomo antes: no.
+- Beca/prestación/trabajo cuenta ajena afectado: no.
+- Cuenta bancaria a su nombre: sí.
+- Liquidez cuota/impuestos antes de cobrar: cero absoluto.
+- Cita gratuita PAE/Cámara/Madrid Emprende: no quiere.
+- Llamadas desde su número personal.
+- Ensayo con Muse: 4 enero por la mañana, Nathan escribe ese día.
+- Primera tanda autorizada: desde 18 enero, solo teléfonos genéricos empresas, sin email/WhatsApp frío, tras guion legal mínimo.

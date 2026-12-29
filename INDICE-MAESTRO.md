@@ -52,5 +52,6 @@ Actualizado: 2026-12-29. Estado: preparación aprobada, sin pagos ni contactos. 
 - [Checklist arranque 4 enero](03-oferta-y-ventas/arranque-enero/checklist-arranque-4-enero.md)
 - [Plan primera tanda y criterios](03-oferta-y-ventas/arranque-enero/plan-primera-tanda-criterios.md)
 - [Propuesta](03-oferta-y-ventas/documentos-borrador/propuesta-despejado.md) · [Contrato borrador](03-oferta-y-ventas/documentos-borrador/contrato-servicios-borrador.md) · [Encargo datos](03-oferta-y-ventas/documentos-borrador/encargo-datos-borrador.md) · [Factura borrador](03-oferta-y-ventas/documentos-borrador/factura-borrador.md) · [Textos legales huecos](03-oferta-y-ventas/documentos-borrador/textos-legales-finales-huecos.md)
+- [Cierre legal/alta/calendario](03-oferta-y-ventas/arranque-enero/cierre-despejado-legal-alta-calendario.md) · [Lista corta prospectos teléfonos genéricos](02-investigacion-negocios/lista-corta-prospectos-telefonos-genericos.md)
 - Página: https://despejado.netlify.app/ · Agenda: https://calendar.app.google/TuL9JER7hDeLfCgTA
 - PDF: `03-oferta-y-ventas/hoja-comercial-claro.pdf`, `hoja-comercial-oscuro.pdf`, `presentacion-claro.pdf`, `presentacion-oscuro.pdf`.
